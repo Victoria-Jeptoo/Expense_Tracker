@@ -82,6 +82,17 @@ const filterCategoryEl = document.getElementById("filter-category");
 const itemCountEl = document.getElementById("item-count");
 const clearAllBtn = document.getElementById("clear-all-btn");
 
+// Display formatted current date in the header
+const headerDateEl = document.getElementById("current-date-display");
+if (headerDateEl) {
+  headerDateEl.textContent = new Date().toLocaleDateString("en-KE", {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    year: "numeric"
+  });
+}
+
 // Set today's date as the default value
 dateInput.value = new Date().toISOString().split("T")[0];
 
