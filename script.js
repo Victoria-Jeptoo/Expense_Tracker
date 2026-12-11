@@ -51,6 +51,7 @@ const categoryColors = {
 };
 
 // 2. DOM ELEMENTS
+const headerDateEl = document.getElementById("current-date-display");
 const balanceCard = document.getElementById("balance-card");
 const balanceStatus = document.getElementById("balance-status");
 const totalBalanceEl = document.getElementById("total-balance");
@@ -82,8 +83,8 @@ const filterCategoryEl = document.getElementById("filter-category");
 const itemCountEl = document.getElementById("item-count");
 const clearAllBtn = document.getElementById("clear-all-btn");
 
-// Display formatted current date in the header
-const headerDateEl = document.getElementById("current-date-display");
+// Set today's date in input and header pill
+dateInput.value = new Date().toISOString().split("T")[0];
 if (headerDateEl) {
   headerDateEl.textContent = new Date().toLocaleDateString("en-KE", {
     weekday: "short",
@@ -92,9 +93,6 @@ if (headerDateEl) {
     year: "numeric"
   });
 }
-
-// Set today's date as the default value
-dateInput.value = new Date().toISOString().split("T")[0];
 
 // Helper: Format numbers cleanly in Kenyan Shillings (KSh)
 function formatKSh(num) {
@@ -138,7 +136,6 @@ btnIncome.addEventListener("click", () => setTransactionType("income"));
 
 // 3. RENDER FUNCTION: Updates Totals, Charts, and Transaction List
 function renderApp() {
-  // Calculate Total Income & Total Expenses using .reduce()
   const totalIncome = transactions
     .filter((tx) => tx.type === "income")
     .reduce((sum, tx) => sum + tx.amount, 0);
@@ -149,12 +146,10 @@ function renderApp() {
 
   const balance = totalIncome - totalExpenses;
 
-  // Update Summary Card Text
   totalBalanceEl.textContent = formatKSh(balance);
   totalIncomeEl.textContent = formatKSh(totalIncome);
   totalExpensesEl.textContent = formatKSh(totalExpenses);
 
-  // Switch Balance Card color to Wine/Berry if overspending
   if (balance < 0) {
     balanceCard.classList.add("negative");
     balanceStatus.textContent = "Overspending";
@@ -163,7 +158,6 @@ function renderApp() {
     balanceStatus.textContent = totalIncome === 0 ? "No Income Yet" : "On Track";
   }
 
-  // Update Income vs Expense Progress Bar
   const usagePercent =
     totalIncome > 0
       ? Math.min(Math.round((totalExpenses / totalIncome) * 100), 100)
@@ -176,10 +170,7 @@ function renderApp() {
   spentCaptionEl.textContent = `Spent: ${formatKSh(totalExpenses)}`;
   remainingCaptionEl.textContent = `Remaining: ${formatKSh(Math.max(balance, 0))}`;
 
-  // Render Top Spending Categories
   renderCategoryBreakdown(totalExpenses);
-
-  // Render Filtered Transaction Rows
   renderTransactionList();
 }
 
@@ -191,13 +182,11 @@ function renderCategoryBreakdown(totalExpenses) {
     return;
   }
 
-  // Group expenses by category
   const totalsByCategory = {};
   expenseItems.forEach((tx) => {
     totalsByCategory[tx.category] = (totalsByCategory[tx.category] || 0) + tx.amount;
   });
 
-  // Sort from highest spending to lowest and take top 3
   const sortedCategories = Object.entries(totalsByCategory)
     .sort((a, b) => b[1] - a[1])
     .slice(0, 3);
@@ -233,7 +222,7 @@ function renderTransactionList() {
   if (filtered.length === 0) {
     transactionListEl.innerHTML = `
       <li class="empty-state">
-        No transactions found. Use the form above to add your first entry!
+        No transactions found. Use the form on the left to add your first entry!
       </li>
     `;
     return;
@@ -266,7 +255,6 @@ function renderTransactionList() {
     .join("");
 }
 
-// Prevent XSS when rendering user-typed descriptions
 function escapeHTML(str) {
   const div = document.createElement("div");
   div.textContent = str;
