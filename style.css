@@ -1,0 +1,465 @@
+/* Custom 5-Color Palette & Variables */
+:root {
+  --navy: #083358;      /* Deep Navy Blue */
+  --indigo: #211545;    /* Midnight Indigo */
+  --plum: #3A1447;      /* Royal Plum */
+  --wine: #5A153F;      /* Dark Wine Burgundy */
+  --berry: #780E45;     /* Rich Crimson Berry */
+
+  --bg-page: #f5f3f7;
+  --bg-card: #ffffff;
+  --text-main: #211545;
+  --text-muted: #645a73;
+  --border-color: #e4dfea;
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.5;
+  padding: 1.5rem 1rem 3rem;
+}
+
+/* Single-Column Centered Container */
+.app-container {
+  max-width: 520px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Header */
+.app-header {
+  text-align: center;
+  padding-bottom: 0.25rem;
+}
+
+.app-header h1 {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--navy);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.app-header h1 span {
+  background: var(--plum);
+  color: #ffffff;
+  font-size: 0.78rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.app-header p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+/* Cards */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: 0 4px 16px rgba(33, 21, 69, 0.05);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.section-header h2 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--indigo);
+}
+
+.muted-text {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* Balance Card (Uses Deep Navy -> Indigo -> Plum Gradient) */
+.balance-card {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--indigo) 55%, var(--plum) 100%);
+  color: #ffffff;
+  border-radius: var(--radius);
+  padding: 1.4rem;
+  box-shadow: 0 8px 24px rgba(8, 51, 88, 0.24);
+  transition: background 0.3s ease;
+}
+
+/* Shifts to Wine -> Berry if expenses exceed income */
+.balance-card.negative {
+  background: linear-gradient(135deg, var(--wine) 0%, var(--berry) 100%);
+}
+
+.balance-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.35rem;
+}
+
+.balance-label {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.88;
+}
+
+.status-pill {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.balance-amount {
+  font-size: 2.1rem;
+  font-weight: 800;
+  margin-bottom: 1.15rem;
+}
+
+/* Income & Expense Summary Boxes */
+.summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.summary-box {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 0.8rem 0.9rem;
+  border-radius: 10px;
+}
+
+.summary-label {
+  display: block;
+  font-size: 0.78rem;
+  opacity: 0.88;
+  margin-bottom: 0.2rem;
+}
+
+.summary-value {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+/* Budget Progress Bar */
+.progress-wrapper {
+  margin-bottom: 1.1rem;
+}
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  background: #ece7f2;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--plum), var(--berry));
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+.progress-caption {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 0.4rem;
+}
+
+/* Category Breakdown Bars */
+.category-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.cat-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.cat-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--indigo);
+}
+
+.cat-track {
+  height: 6px;
+  background: #ece7f2;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.cat-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+/* Form Elements */
+.type-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  background: #f0ecf5;
+  padding: 0.3rem;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+}
+
+.type-btn {
+  border: none;
+  background: transparent;
+  padding: 0.55rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: all 0.2s ease;
+}
+
+.type-btn.active-expense {
+  background: #ffffff;
+  color: var(--berry);
+  box-shadow: 0 2px 6px rgba(120, 14, 69, 0.14);
+}
+
+.type-btn.active-income {
+  background: #ffffff;
+  color: var(--navy);
+  box-shadow: 0 2px 6px rgba(8, 51, 88, 0.14);
+}
+
+.form-row {
+  margin-bottom: 0.9rem;
+}
+
+.form-row.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.83rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+  color: var(--indigo);
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border: 1.5px solid var(--border-color);
+  border-radius: 9px;
+  font-size: 0.93rem;
+  color: var(--text-main);
+  background: #ffffff;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--plum);
+  box-shadow: 0 0 0 3px rgba(58, 20, 71, 0.14);
+}
+
+.error-msg {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--berry);
+  margin-top: 0.25rem;
+  min-height: 1rem;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 0.8rem;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #ffffff;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.submit-btn.expense-mode {
+  background: var(--berry);
+}
+
+.submit-btn.income-mode {
+  background: var(--navy);
+}
+
+.submit-btn:hover {
+  opacity: 0.92;
+}
+
+/* Transaction List */
+.filter-select {
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 0.82rem;
+  color: var(--indigo);
+  background: #ffffff;
+}
+
+.transaction-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.transaction-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: #fcfbfd;
+  border-left: 4px solid var(--berry);
+}
+
+.transaction-item.income {
+  border-left-color: var(--navy);
+}
+
+.tx-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.tx-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--indigo);
+}
+
+.tx-meta {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.tx-badge {
+  background: #efeaf5;
+  color: var(--plum);
+  padding: 0.1rem 0.45rem;
+  border-radius: 5px;
+  font-weight: 600;
+}
+
+.tx-right {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.tx-amount {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.tx-amount.expense {
+  color: var(--berry);
+}
+
+.tx-amount.income {
+  color: var(--navy);
+}
+
+.delete-btn {
+  background: #f5ebf0;
+  color: var(--berry);
+  border: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.delete-btn:hover {
+  background: var(--berry);
+  color: #ffffff;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 1.75rem 1rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.list-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.clear-btn {
+  background: none;
+  border: none;
+  color: var(--berry);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.clear-btn:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 440px) {
+  .form-row.two-col {
+    grid-template-columns: 1fr;
+  }
+  .balance-amount {
+    font-size: 1.8rem;
+  }
+}
